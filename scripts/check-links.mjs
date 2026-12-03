@@ -4,7 +4,7 @@ import path from "path";
 // Checks that every aws_user_guide_documentation URL in the dataset is still reachable.
 //
 // Network-dependent, so this is NOT part of the build/deploy path. Run it manually or in
-// CI, e.g. as part of a periodic (biannual) content review:
+// CI, e.g. as part of a periodic (quarterly) content review:
 //
 //   npm run check:links
 //

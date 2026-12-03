@@ -148,7 +148,7 @@ services.forEach((service, i) => {
   }
 });
 
-// Biannual content-review nudge: warn (never block) once review_due has passed.
+// Quarterly content-review nudge: warn (never block) once review_due has passed.
 const reviewDue = data.metadata?.review_due;
 if (reviewDue) {
   const due = new Date(reviewDue);
