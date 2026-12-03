@@ -1243,7 +1243,7 @@
         "Runs builds in ephemeral, isolated Docker containers using a buildspec.yml file that defines install, pre-build, build, and post-build phases",
         "Supports multiple managed runtimes (Node.js, Python, Java, Go, Ruby, .NET, Docker) and allows custom build environments using any Docker image",
         "Local caching stores dependency layers (source, Docker layer, or custom cache) between builds to reduce build times for repeated runs",
-        "VPC support allows build containers to access private resources such as RDS databases, Elasticsearch clusters, or internal artifact repositories",
+        "VPC support allows build containers to access private resources such as RDS databases, OpenSearch clusters, or internal artifact repositories",
         "Batch builds run multiple build jobs in parallel from a single CodeBuild project, useful for matrix testing across multiple runtimes or configurations",
         "Artifacts are exported to S3 at the end of a build, with optional encryption using KMS and integration into CodePipeline as a build stage"
       ]
