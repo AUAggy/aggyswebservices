@@ -702,10 +702,9 @@
       "description": "Intelligent threat detection service that continuously monitors your AWS environment for malicious activity",
       "feynman_definition": "GuardDuty is like a security guard who never sleeps and watches everything happening in your AWS account. Instead of you manually reviewing thousands of log entries every day looking for suspicious activity, GuardDuty does it automatically using machine learning and threat intelligence. It watches who's calling your AWS APIs (CloudTrail), what traffic is flowing in and out of your servers (VPC Flow Logs), and what DNS lookups your instances are making. If an EC2 instance suddenly starts mining cryptocurrency, an IAM user logs in from Russia at 3am, or someone is quietly copying data out of your S3 buckets, GuardDuty notices and alerts you. It doesn't block anything on its own; it's a detector, not a blocker. Think of it as a smoke alarm: it tells you there's a fire, but you still need to decide how to respond.",
       "key_capabilities": [
-        "Foundational threat detection: automatically analyzes CloudTrail management events, VPC Flow Logs, and DNS logs from the moment you enable it, no configuration required",
+        "Foundational threat detection: automatically analyzes CloudTrail management events, VPC Flow Logs, and DNS logs from the moment you enable it, using ML and AWS threat intelligence feeds for malicious IPs, domains, and file hashes",
         "Extended Threat Detection: correlates weak signals across data sources and time to identify multi-stage attack sequences; all attack sequence findings are rated Critical, and the capability is enabled automatically",
         "Protection plans (optional, paid): S3 Protection, EKS Protection, Runtime Monitoring, Malware Protection for EC2, Malware Protection for S3, RDS Protection, and Lambda Protection",
-        "ML-based anomaly detection backed by AWS threat intelligence feeds covering malicious IPs, domains, and file hashes",
         "Findings rated Low, Medium, High, or Critical, each with affected resource details and recommended remediation steps",
         "Multi-account management via AWS Organizations with auto-enable for new accounts across all regions",
         "Native integration with EventBridge (automated response), Security Hub (centralized aggregation), and Detective (investigation)"
