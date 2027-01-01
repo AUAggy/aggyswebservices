@@ -20,6 +20,7 @@ Every service page has:
 - A plain-English analogy
 - Architecture and implementation gotchas
 - A worked scenario with company names, dollar figures, and metrics
+- A pointer to the service to choose instead, and when
 - A link to the official AWS documentation
 
 Keyword search covers service names, descriptions, categories, and curated search terms.
@@ -48,7 +49,7 @@ npm run build      # validates data, prerenders, writes dist/
 
 ## Tech stack
 
-React 18, TypeScript, Vite, Tailwind CSS with Radix UI/shadcn-style components, React Router, react-helmet-async (SEO and JSON-LD), vite-prerender-plugin (static prerender), Vitest.
+React 18, TypeScript, Vite, Tailwind CSS, one Radix dialog for the mobile menu, React Router, react-helmet-async (SEO and JSON-LD), vite-prerender-plugin (static prerender), Vitest.
 
 ## Project layout
 
@@ -56,7 +57,6 @@ React 18, TypeScript, Vite, Tailwind CSS with Radix UI/shadcn-style components, 
 src/
   components/   App and UI components
   data/         AWS dataset (aws-services.json)
-  hooks/        React hooks
   lib/          Data helpers and utilities
   pages/        Route-level pages
   test/         Vitest setup
@@ -68,4 +68,4 @@ cloudfront/     CloudFront function and error-response config
 
 ## Deployment
 
-`deploy.sh` is gitignored. It runs lint, tests, and the build, then syncs `dist/` to S3 and invalidates the CloudFront cache. CloudFront serves the SPA; `cloudfront/` holds the trailing-slash redirect function and the error-response config.
+`deploy.sh` is gitignored. It runs lint, tests, and the build, then syncs `dist/` to S3 with cache headers and invalidates the CloudFront cache. CloudFront serves the SPA; `cloudfront/` holds the trailing-slash redirect function and the error-response config.
