@@ -34,7 +34,7 @@ function selectedOption() {
 function expectDestination(name: string) {
   const service = getAllServices().find((service) => service.service_name === name)!
   expect(screen.getByTestId("route")).toHaveTextContent(
-    `/category/${getServiceSlug(service.category)}/${getServiceSlug(name)}`
+    `/category/${getServiceSlug(service.category)}/${getServiceSlug(name)}/`
   )
 }
 

@@ -1,10 +1,4 @@
-import { renderToString } from "react-dom/server";
-import { StaticRouter } from "react-router-dom/server";
 import { HelmetProvider, type HelmetServerState } from "react-helmet-async";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
 import AppRoutes from "@/AppRoutes";
 
 const extractHelmetElements = (helmet: HelmetServerState | undefined) => {
@@ -28,21 +22,17 @@ const extractTitle = (helmet: HelmetServerState | undefined) => {
 };
 
 export async function prerender(data: { url: string }) {
-  const queryClient = new QueryClient();
+  // Imported here so the server renderer stays out of the browser bundle.
+  const { renderToString } = await import("react-dom/server");
+  const { StaticRouter } = await import("react-router-dom/server");
   const helmetContext: { helmet?: HelmetServerState } = {};
 
   const app = (
-    <QueryClientProvider client={queryClient}>
-      <HelmetProvider context={helmetContext}>
-        <TooltipProvider>
-          <Toaster />
-          <Sonner />
-          <StaticRouter location={data.url}>
-            <AppRoutes />
-          </StaticRouter>
-        </TooltipProvider>
-      </HelmetProvider>
-    </QueryClientProvider>
+    <HelmetProvider context={helmetContext}>
+      <StaticRouter location={data.url}>
+        <AppRoutes />
+      </StaticRouter>
+    </HelmetProvider>
   );
 
   const html = renderToString(app);

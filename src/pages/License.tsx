@@ -28,7 +28,7 @@ const License = () => {
         canonicalPath="/license/"
         jsonLd={jsonLd}
       />
-      <div className="container-narrow">
+      <main className="container-narrow">
         <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground mb-6">
           Content License
         </h1>
@@ -42,12 +42,15 @@ const License = () => {
         </p>
         <p className="text-muted-foreground leading-relaxed mb-6">
           If you need additional permissions or want to reference the content in commercial materials,
-          contact the site owner.
+          <a href="https://github.com/AUAggy/aggyswebservices/issues" className="underline underline-offset-4">
+            open an issue on GitHub
+          </a>
+          .
         </p>
         <Link to="/" className="text-primary underline underline-offset-4">
           Back to Home
         </Link>
-      </div>
+      </main>
       <SiteFooter />
     </div>
   );

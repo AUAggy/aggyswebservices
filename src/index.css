@@ -34,7 +34,7 @@
 
     /* Muted - For supporting text */
     --muted: 40 5% 92%;
-    --muted-foreground: 30 5% 45%;
+    --muted-foreground: 30 6% 38%;
 
     /* Accent - AWS Orange */
     --accent: 32 100% 50%;
@@ -62,7 +62,6 @@
     /* Shadows - Three-tier system */
     --shadow-subtle: 0 1px 2px 0 hsl(30 10% 12% / 0.04);
     --shadow-elevated: 0 4px 12px -2px hsl(30 10% 12% / 0.08), 0 2px 4px -2px hsl(30 10% 12% / 0.04);
-    --shadow-glow: 0 8px 24px -4px hsl(32 100% 50% / 0.15), 0 4px 8px -4px hsl(32 100% 50% / 0.1);
 
     /* Sidebar */
     --sidebar-background: 40 6% 97%;
@@ -75,52 +74,6 @@
     --sidebar-ring: 32 100% 50%;
   }
 
-  .dark {
-    --background: 30 10% 8%;
-    --background-subtle: 30 10% 10%;
-    --foreground: 40 7% 95%;
-
-    --card: 30 10% 10%;
-    --card-foreground: 40 7% 95%;
-
-    --popover: 30 10% 10%;
-    --popover-foreground: 40 7% 95%;
-
-    --primary: 40 7% 95%;
-    --primary-foreground: 30 10% 8%;
-
-    --secondary: 30 8% 15%;
-    --secondary-foreground: 40 7% 90%;
-
-    --muted: 30 8% 18%;
-    --muted-foreground: 40 5% 55%;
-
-    --accent: 32 100% 50%;
-    --accent-glow: 28 100% 55%;
-    --accent-foreground: 0 0% 100%;
-    --accent-text: 32 100% 50%;
-
-    --destructive: 0 62% 45%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 30 8% 18%;
-    --border-hover: 30 8% 25%;
-    --input: 30 8% 18%;
-    --ring: 32 100% 50%;
-
-    --shadow-subtle: 0 1px 2px 0 hsl(0 0% 0% / 0.2);
-    --shadow-elevated: 0 4px 12px -2px hsl(0 0% 0% / 0.3), 0 2px 4px -2px hsl(0 0% 0% / 0.2);
-    --shadow-glow: 0 8px 24px -4px hsl(32 100% 50% / 0.2), 0 4px 8px -4px hsl(32 100% 50% / 0.15);
-
-    --sidebar-background: 30 10% 8%;
-    --sidebar-foreground: 40 7% 90%;
-    --sidebar-primary: 32 100% 50%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 30 8% 15%;
-    --sidebar-accent-foreground: 40 7% 90%;
-    --sidebar-border: 30 8% 18%;
-    --sidebar-ring: 32 100% 50%;
-  }
 }
 
 @layer base {
@@ -142,7 +95,6 @@
 
   body {
     @apply bg-background text-foreground font-sans;
-    background: linear-gradient(to bottom, hsl(var(--background)) 0%, hsl(var(--background-subtle)) 100%);
     min-height: 100vh;
   }
 
@@ -159,31 +111,8 @@
 }
 
 @layer components {
-  /* Gradient text for hero accents */
-  .text-gradient-orange {
-    background: linear-gradient(135deg, hsl(var(--accent)) 0%, hsl(var(--accent-glow)) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  /* Subtle gradient text for headlines */
-  .text-gradient-dark {
-    background: linear-gradient(180deg, hsl(var(--foreground)) 0%, hsl(30 10% 25%) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  /* Card hover glow effect */
-  .card-hover-glow {
-    transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-  }
-
-  .card-hover-glow:hover {
-    box-shadow: var(--shadow-glow);
-    border-color: hsl(var(--accent) / 0.3);
-    transform: translateY(-1px);
+  .article-heading {
+    @apply mb-4 text-2xl font-semibold scroll-mt-24;
   }
 
   /* Search input focus glow */
@@ -201,20 +130,12 @@
     transform: translateX(-3px);
   }
 
-  /* External link icon animation */
-  .external-link-icon {
-    transition: transform 0.15s ease;
-  }
-
-  .group:hover .external-link-icon {
-    transform: translate(2px, -2px);
-  }
 }
 
 @layer utilities {
   /* Container widths as specified */
   .container-wide {
-    max-width: 1800px;
+    max-width: 1120px;
     margin-left: auto;
     margin-right: auto;
     padding-left: 1.5rem;
@@ -236,9 +157,5 @@
 
   .shadow-elevated {
     box-shadow: var(--shadow-elevated);
-  }
-
-  .shadow-glow {
-    box-shadow: var(--shadow-glow);
   }
 }

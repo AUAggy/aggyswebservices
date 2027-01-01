@@ -1,7 +1,7 @@
 import { useState, useEffect, useId, useLayoutEffect, useMemo, useRef } from "react"
 import { useNavigate } from "react-router-dom"
 import { Search, X } from "lucide-react"
-import { searchServices, getServiceSlug, getAllServices } from "@/lib/aws-data"
+import { searchServices, getServicePath, getServiceSlug, getAllServices } from "@/lib/aws-data"
 import { ServiceIcon } from "@/components/ServiceIcon"
 import type { AWSService } from "@/types/aws"
 
@@ -116,8 +116,7 @@ export function SearchBar({
 
   const handleSelect = (service: AWSService) => {
     if (!popupOpen || !results.includes(service)) return
-    const categorySlug = getServiceSlug(service.category)
-    navigate(`/category/${categorySlug}/${getServiceSlug(service.service_name)}`)
+    navigate(getServicePath(service))
     setQuery("")
     setIsOpen(false)
     setSelectedIndex(0)

@@ -47,7 +47,7 @@ vi.mock("@/components/SearchBar", () => ({
 function TestPage() {
   const { pathname } = useLocation()
   const navigate = useNavigate()
-  const title = pathname.endsWith("amazon-s3") ? "Amazon S3" : pathname.endsWith("security-identity-compliance") ? "Security" : "Compute"
+  const title = pathname.includes("amazon-s3") ? "Amazon S3" : pathname.includes("security-identity-compliance") ? "Security" : "Compute"
 
   return (
     <>
@@ -130,8 +130,8 @@ describe("MobileNav", () => {
     const service = screen.getByRole("link", { name: "Amazon S3" })
     expect(service).toHaveClass("text-accent-text")
     expect(service).not.toHaveClass("text-accent")
-    expect(service).toHaveAttribute("href", "/category/storage/amazon-s3")
-    expect(screen.getByText("Explained")).toHaveClass("text-gradient-orange")
+    expect(service).toHaveAttribute("href", "/category/storage/amazon-s3/")
+    expect(screen.getByText("Plain English")).toHaveClass("text-accent-text")
   })
 
   it("does not mount closed menu links or search, and aligns its header to xl", () => {
@@ -144,7 +144,7 @@ describe("MobileNav", () => {
     expect(screen.queryByRole("navigation")).not.toBeInTheDocument()
     expect(screen.queryByRole("link", { name: "Compute" })).not.toBeInTheDocument()
     expect(screen.queryByRole("textbox")).not.toBeInTheDocument()
-    expect(document.querySelector('[href="/category/compute"]')).not.toBeInTheDocument()
+    expect(document.querySelector('[href="/category/compute/"]')).not.toBeInTheDocument()
   })
 
   it("dismisses the first backdrop click immediately after opening", async () => {

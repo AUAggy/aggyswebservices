@@ -1,14 +1,14 @@
+import awsData from "@/data/aws-services.json";
+
 export const baseUrl = "https://aggyswebservices.com";
 export const brandName = "AWS in Plain English";
 export const brandDescription = "Plain-English explanations of AWS services with practical examples and technical deep dives.";
 export const ogImage = `${baseUrl}/og-image.png`;
-export const twitterImage = `${baseUrl}/twitter-image.png`;
 export const ogImageAlt = "AWS in Plain English cover image";
-export const licenseUrl = `${baseUrl}/license`;
+export const licenseUrl = `${baseUrl}/license/`;
 
-export const buildDate = typeof __BUILD_DATE__ !== "undefined"
-  ? __BUILD_DATE__
-  : new Date().toISOString();
+// Content dates come from the dataset, not the build, so a redeploy never fakes freshness.
+export const contentDate = awsData.metadata.last_updated;
 
 export const getOrganizationJsonLd = () => ({
   "@context": "https://schema.org",
@@ -28,11 +28,6 @@ export const getWebSiteJsonLd = () => ({
     "@type": "Organization",
     name: brandName,
     url: baseUrl,
-  },
-  potentialAction: {
-    "@type": "SearchAction",
-    target: `${baseUrl}/?q={search_term_string}`,
-    "query-input": "required name=search_term_string",
   },
 });
 
@@ -55,7 +50,7 @@ export const getCollectionPageJsonLd = ({
     name: brandName,
     url: baseUrl,
   },
-  dateModified: buildDate,
+  dateModified: contentDate,
   license: licenseUrl,
   copyrightHolder: {
     "@type": "Organization",
@@ -93,7 +88,7 @@ export const getCategoryJsonLd = ({
       url: itemUrl,
     })),
   },
-  dateModified: buildDate,
+  dateModified: contentDate,
   license: licenseUrl,
   copyrightHolder: {
     "@type": "Organization",
@@ -144,7 +139,7 @@ export const getServiceArticleJsonLd = ({
     name: brandName,
     url: baseUrl,
   },
-  dateModified: buildDate,
+  dateModified: contentDate,
   license: licenseUrl,
   copyrightHolder: {
     "@type": "Organization",
@@ -172,7 +167,7 @@ export const getLegalPageJsonLd = ({
     name: brandName,
     url: baseUrl,
   },
-  dateModified: buildDate,
+  dateModified: contentDate,
   license: licenseUrl,
   copyrightHolder: {
     "@type": "Organization",

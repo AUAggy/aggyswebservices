@@ -15,6 +15,7 @@ function TestRoutes({ main = true }: { main?: boolean }) {
       <RouteFocus />
       {main ? <main>{heading}</main> : heading}
       <button type="button" onClick={() => navigate("/destination")}>Navigate</button>
+      <button type="button" onClick={() => navigate("#section")}>Jump</button>
       <button type="button" onClick={() => navigate(-1)}>Back</button>
       <button type="button" onClick={() => setCount(count + 1)}>Rerender {count}</button>
     </>
@@ -39,6 +40,12 @@ describe("RouteFocus", () => {
     fireEvent.click(button)
     expect(screen.getByRole("button", { name: "Rerender 1" })).toHaveFocus()
     expect(screen.getByRole("heading", { name: "Home" })).not.toHaveAttribute("tabindex")
+  })
+
+  it("leaves focus alone for in-page jump links", () => {
+    renderRoutes()
+    fireEvent.click(screen.getByRole("button", { name: "Jump" }))
+    expect(screen.getByRole("heading", { name: "Home" })).not.toHaveFocus()
   })
 
   it("focuses the committed main heading on navigation and browser back", () => {

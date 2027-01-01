@@ -37,9 +37,6 @@ const getPrerenderRoutes = () => {
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
   base: "/",
-  define: {
-    __BUILD_DATE__: JSON.stringify(new Date().toISOString()),
-  },
   server: {
     host: "::",
     port: 8080,

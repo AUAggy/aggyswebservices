@@ -28,7 +28,7 @@ const Terms = () => {
         canonicalPath="/terms/"
         jsonLd={jsonLd}
       />
-      <div className="container-narrow">
+      <main className="container-narrow">
         <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground mb-6">
           Terms of Use
         </h1>
@@ -45,7 +45,7 @@ const Terms = () => {
         <p className="text-muted-foreground leading-relaxed mb-6">
           For permissions related to quoting, summarizing, or reuse of content, see the
           {" "}
-          <Link to="/license" className="underline underline-offset-4">
+          <Link to="/license/" className="underline underline-offset-4">
             Content License
           </Link>
           .
@@ -53,7 +53,7 @@ const Terms = () => {
         <Link to="/" className="text-primary underline underline-offset-4">
           Back to Home
         </Link>
-      </div>
+      </main>
       <SiteFooter />
     </div>
   );

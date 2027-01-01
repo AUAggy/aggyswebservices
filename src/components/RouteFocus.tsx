@@ -2,20 +2,21 @@ import { useEffect, useRef } from "react"
 import { useLocation } from "react-router-dom"
 
 export function RouteFocus() {
-  const { key } = useLocation()
-  const previousKey = useRef(key)
+  const { pathname } = useLocation()
+  const previousPath = useRef(pathname)
 
   useEffect(() => {
-    // Leave direct loads/hydration alone, and ignore unrelated rerenders.
-    if (previousKey.current === key) return
-    previousKey.current = key
+    // Leave direct loads/hydration alone, and ignore unrelated
+    // rerenders and in-page jump links.
+    if (previousPath.current === pathname) return
+    previousPath.current = pathname
 
     const heading = document.querySelector<HTMLElement>("main h1") ?? document.querySelector<HTMLElement>("h1")
     if (heading) {
       heading.tabIndex = -1
       heading.focus()
     }
-  }, [key])
+  }, [pathname])
 
   return null
 }

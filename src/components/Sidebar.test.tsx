@@ -14,9 +14,9 @@ describe("Sidebar small-text accent", () => {
     const service = screen.getByRole("link", { name: "Amazon S3" });
     expect(service).toHaveClass("text-accent-text");
     expect(service).not.toHaveClass("text-accent");
-    expect(service).toHaveAttribute("href", "/category/storage/amazon-s3");
-    expect(screen.getByRole("link", { name: "AWS Explained" })).toHaveClass("hover:text-accent-text");
-    expect(screen.getByText("Explained")).toHaveClass("text-gradient-orange");
+    expect(service).toHaveAttribute("href", "/category/storage/amazon-s3/");
+    expect(screen.getByRole("link", { name: "AWS in Plain English" })).toHaveClass("hover:text-accent-text");
+    expect(screen.getByText("Plain English")).toHaveClass("text-accent-text");
   });
 
   it("keeps decorative category emoji out of the link accessible name", () => {

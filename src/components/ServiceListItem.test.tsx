@@ -13,8 +13,8 @@ describe("ServiceListItem", () => {
   it("uses the existing internal route and a decorative bundled icon for every service", () => {
     render(
       <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
-        {entries.map(({ service, categorySlug }) => (
-          <ServiceListItem key={service.service_name} service={service} categorySlug={categorySlug} />
+        {entries.map(({ service }) => (
+          <ServiceListItem key={service.service_name} service={service} />
         ))}
       </MemoryRouter>
     );
@@ -24,7 +24,7 @@ describe("ServiceListItem", () => {
     entries.forEach(({ service, categorySlug }, index) => {
       const link = links[index];
       expect(link).toHaveAccessibleName(`${service.service_name} ${service.description}`);
-      expect(link).toHaveAttribute("href", `/category/${categorySlug}/${getServiceSlug(service.service_name)}`);
+      expect(link).toHaveAttribute("href", `/category/${categorySlug}/${getServiceSlug(service.service_name)}/`);
       expect(link).not.toHaveAttribute("target");
       expect(within(link).getByRole("heading", { name: service.service_name })).toBeInTheDocument();
       const icon = link.querySelector("img");
@@ -40,7 +40,7 @@ describe("ServiceListItem", () => {
     const service = getServicesByCategory(category.slug)[0];
     render(
       <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
-        <ServiceListItem service={service} categorySlug={category.slug} />
+        <ServiceListItem service={service} />
       </MemoryRouter>
     );
 

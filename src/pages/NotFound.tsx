@@ -11,7 +11,7 @@ const NotFound = () => {
         canonicalPath="/404/"
         noIndex
       />
-      <div className="flex-1 flex items-center justify-center">
+      <main className="flex-1 flex items-center justify-center">
         <div className="text-center container-narrow">
         <h1 className="text-6xl font-bold text-foreground mb-4">404</h1>
         <p className="text-xl text-muted-foreground mb-8">
@@ -24,7 +24,7 @@ const NotFound = () => {
           Back to Home
         </Link>
         </div>
-      </div>
+      </main>
       <SiteFooter />
     </div>
   );

@@ -93,6 +93,25 @@ export function getServiceSlug(serviceName: string): string {
   return serviceName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-+$/, "");
 }
 
+export function getCategoryPath(categorySlug: string): string {
+  return `/category/${categorySlug}/`;
+}
+
+// Trailing slashes match the published URLs, so links never hit the 301.
+export function getServicePath(service: Pick<AWSService, "service_name" | "category">): string {
+  return `/category/${getServiceSlug(service.category)}/${getServiceSlug(service.service_name)}/`;
+}
+
+export function getServiceByName(name: string): AWSService | undefined {
+  return data.services.find((s) => s.service_name === name);
+}
+
+export function getReviewDate(): string {
+  return new Date(data.metadata.last_updated).toLocaleDateString("en-GB", {
+    day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
+  });
+}
+
 export function getAllServices(): AWSService[] {
   return data.services;
 }

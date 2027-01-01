@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
-import { getCategories, getServicesByCategory, getServiceSlug } from "@/lib/aws-data";
-import type { CategoryInfo } from "@/types/aws";
+import { getCategories, getCategoryPath, getServicePath, getServicesByCategory, getServiceSlug } from "@/lib/aws-data";
 import { ServiceIcon } from "@/components/ServiceIcon";
 
 interface SidebarProps {
@@ -10,7 +9,6 @@ interface SidebarProps {
 
 export function Sidebar({ currentCategory, currentService }: SidebarProps) {
   const categories = getCategories();
-  const activeCategory = categories.find((c) => c.slug === currentCategory);
 
   return (
     <aside className="hidden xl:flex xl:flex-col xl:fixed xl:inset-y-0 xl:left-0 w-64 border-r border-border bg-sidebar overflow-y-auto z-30">
@@ -19,10 +17,10 @@ export function Sidebar({ currentCategory, currentService }: SidebarProps) {
           to="/"
           className="block text-lg font-semibold text-sidebar-foreground tracking-tight mb-6 hover:text-accent-text transition-colors"
         >
-          AWS <span className="text-gradient-orange">Explained</span>
+          AWS in <span className="text-accent-text">Plain English</span>
         </Link>
 
-        <nav className="space-y-1">
+        <nav aria-label="Service categories" className="space-y-1">
           {categories.map((category) => {
             const isActive = category.slug === currentCategory;
             const services = isActive ? getServicesByCategory(category.slug) : [];
@@ -30,7 +28,8 @@ export function Sidebar({ currentCategory, currentService }: SidebarProps) {
             return (
               <div key={category.slug}>
                 <Link
-                  to={`/category/${category.slug}`}
+                  to={getCategoryPath(category.slug)}
+                  aria-current={isActive && !currentService ? "page" : undefined}
                   className={`
                     block px-3 py-2 rounded-md text-sm transition-colors
                     ${isActive
@@ -52,12 +51,13 @@ export function Sidebar({ currentCategory, currentService }: SidebarProps) {
                       return (
                         <Link
                           key={slug}
-                          to={`/category/${category.slug}/${slug}`}
+                          to={getServicePath(service)}
+                          aria-current={isServiceActive ? "page" : undefined}
                           className={`
                             flex items-center gap-2 py-1.5 text-sm transition-colors
                             ${isServiceActive
                               ? "text-accent-text font-medium"
-                              : "text-sidebar-foreground/70 hover:text-sidebar-foreground"
+                              : "text-sidebar-foreground hover:text-sidebar-foreground"
                             }
                           `}
                         >

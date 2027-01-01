@@ -6,7 +6,7 @@ import { BackButton } from "@/components/BackButton";
 import { ServiceListItem } from "@/components/ServiceListItem";
 import Seo from "@/components/Seo";
 import SiteFooter from "@/components/SiteFooter";
-import { getCategoryBySlug, getServiceSlug, getServicesByCategory } from "@/lib/aws-data";
+import { getCategoryBySlug, getServicePath, getServicesByCategory } from "@/lib/aws-data";
 import {
   baseUrl,
   getCategoryJsonLd,
@@ -25,9 +25,9 @@ const Category = () => {
 
   if (!category) return <NotFound />;
 
-  const description = `${category.description} : ${services.length} services`;
+  const description = `${category.description}. ${services.length} AWS services explained in plain English.`;
   const itemUrls = services.map(
-    (service) => `${baseUrl}/category/${category.slug}/${getServiceSlug(service.service_name)}`
+    (service) => `${baseUrl}${getServicePath(service)}`
   );
   const jsonLd = [
     getOrganizationJsonLd(),
@@ -36,7 +36,7 @@ const Category = () => {
       name: category.name,
       description,
       url: `${baseUrl}/category/${category.slug}/`,
-      itemUrls: itemUrls.map((itemUrl) => `${itemUrl}/`),
+      itemUrls,
     }),
   ];
 
@@ -69,7 +69,7 @@ const Category = () => {
               </h1>
             </div>
             <p className="text-muted-foreground">
-              {category.description} : {services.length} services
+              {category.description}. {services.length} services.
             </p>
           </div>
 
@@ -78,7 +78,6 @@ const Category = () => {
               <ServiceListItem
                 key={service.service_name}
                 service={service}
-                categorySlug={categorySlug}
               />
             ))}
           </div>

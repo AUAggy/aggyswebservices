@@ -4,7 +4,6 @@ import {
   brandName,
   ogImage,
   ogImageAlt,
-  twitterImage,
   licenseUrl,
 } from "@/lib/seo";
 
@@ -40,13 +39,15 @@ const Seo = ({ title, description, canonicalPath, jsonLd = [], noIndex = false }
       <meta property="og:description" content={description} />
       <meta property="og:url" content={canonicalUrl} />
       <meta property="og:image" content={ogImage} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
       <meta property="og:image:alt" content={ogImageAlt} />
 
       <meta property="twitter:card" content="summary_large_image" />
       <meta property="twitter:url" content={canonicalUrl} />
       <meta property="twitter:title" content={fullTitle} />
       <meta property="twitter:description" content={description} />
-      <meta property="twitter:image" content={twitterImage} />
+      <meta property="twitter:image" content={ogImage} />
       <meta property="twitter:image:alt" content={ogImageAlt} />
 
       {jsonLd.map((item, index) => (

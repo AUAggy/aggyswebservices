@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react"
 import { Link, useLocation } from "react-router-dom"
 import * as Dialog from "@radix-ui/react-dialog"
 import { Menu, X } from "lucide-react"
-import { getCategories, getServicesByCategory, getServiceSlug } from "@/lib/aws-data"
+import { getCategories, getCategoryPath, getServicePath, getServicesByCategory, getServiceSlug } from "@/lib/aws-data"
 import { ServiceIcon } from "@/components/ServiceIcon"
 import { SearchBar } from "@/components/SearchBar"
 
@@ -72,7 +72,7 @@ export function MobileNav({ currentCategory, currentService }: MobileNavProps) {
             to="/"
             className="text-lg font-semibold tracking-tight rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2"
           >
-            AWS <span className="text-gradient-orange">Explained</span>
+            AWS in <span className="text-accent-text">Plain English</span>
           </Link>
 
           <Dialog.Trigger asChild>
@@ -155,7 +155,7 @@ export function MobileNav({ currentCategory, currentService }: MobileNavProps) {
               return (
                 <div key={category.slug}>
                   <Link
-                    to={`/category/${category.slug}`}
+                    to={getCategoryPath(category.slug)}
                     onClick={handleLinkClick}
                     aria-current={isActive && !currentService ? "page" : undefined}
                     className={`
@@ -180,7 +180,7 @@ export function MobileNav({ currentCategory, currentService }: MobileNavProps) {
                         return (
                           <Link
                             key={slug}
-                            to={`/category/${category.slug}/${slug}`}
+                            to={getServicePath(service)}
                             onClick={handleLinkClick}
                             aria-current={isServiceActive ? "page" : undefined}
                             className={`
@@ -188,7 +188,7 @@ export function MobileNav({ currentCategory, currentService }: MobileNavProps) {
                               focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-inset
                               ${isServiceActive
                                 ? "text-accent-text font-medium"
-                                : "text-sidebar-foreground/70 hover:text-sidebar-foreground"
+                                : "text-sidebar-foreground hover:text-sidebar-foreground"
                               }
                             `}
                           >
