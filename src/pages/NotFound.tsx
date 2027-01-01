@@ -15,7 +15,7 @@ const NotFound = () => {
         <div className="text-center container-narrow">
         <h1 className="text-6xl font-bold text-foreground mb-4">404</h1>
         <p className="text-xl text-muted-foreground mb-8">
-          This page doesn't exist. Maybe try searching for a service?
+          This page doesn't exist. Every service is listed on the homepage.
         </p>
         <Link
           to="/"

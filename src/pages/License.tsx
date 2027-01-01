@@ -41,7 +41,7 @@ const License = () => {
           trademarks, logos, or brand assets beyond standard fair-use citations.
         </p>
         <p className="text-muted-foreground leading-relaxed mb-6">
-          If you need additional permissions or want to reference the content in commercial materials,
+          If you need other permissions, or want to use the content in commercial materials,{" "}
           <a href="https://github.com/AUAggy/aggyswebservices/issues" className="underline underline-offset-4">
             open an issue on GitHub
           </a>

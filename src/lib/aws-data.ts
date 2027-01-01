@@ -7,11 +7,11 @@ const data = awsData as AWSData;
 const categoryMeta: Record<string, { icon: string; description: string }> = {
   "Compute": {
     icon: "⚡",
-    description: "Run code and applications at any scale"
+    description: "Run code and applications"
   },
   "Storage": {
     icon: "📦",
-    description: "Store and retrieve any amount of data"
+    description: "Store files, disks, backups, and archives"
   },
   "Database": {
     icon: "🗄️",
@@ -27,23 +27,23 @@ const categoryMeta: Record<string, { icon: string; description: string }> = {
   },
   "Management & Governance": {
     icon: "📊",
-    description: "Monitor, manage, and optimize resources"
+    description: "Monitor and manage your accounts and resources"
   },
   "Application Integration": {
     icon: "🔗",
-    description: "Decouple and connect your applications"
+    description: "Pass messages and events between applications"
   },
   "Analytics & Business Intelligence": {
     icon: "📈",
-    description: "Process and analyze data at scale"
+    description: "Query, stream, and visualize data"
   },
   "AI & Machine Learning": {
     icon: "🧠",
-    description: "Add intelligence to your applications"
+    description: "Use ready-made AI models or train your own"
   },
   "Developer Tools": {
     icon: "🛠️",
-    description: "Build, test, and deploy faster"
+    description: "Build, test, and deploy code"
   },
   "Containers & Orchestration": {
     icon: "🐳",
@@ -51,7 +51,7 @@ const categoryMeta: Record<string, { icon: string; description: string }> = {
   },
   "Migration & Transfer": {
     icon: "🚛",
-    description: "Move data and workloads into AWS at any scale"
+    description: "Move servers and data into AWS"
   },
 };
 

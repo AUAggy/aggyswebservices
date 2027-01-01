@@ -94,8 +94,8 @@ services.forEach((service, i) => {
     const value = service[field];
     const strings = typeof value === "string" ? [value] : Array.isArray(value) ? value : [];
     for (const s of strings) {
-      if (typeof s === "string" && /[—–]/.test(s)) {
-        err(`${label}: field "${field}" contains an em-dash or en-dash`);
+      if (typeof s === "string" && /[—–]| - /.test(s)) {
+        err(`${label}: field "${field}" contains an em-dash, en-dash, or a hyphen used as one`);
       }
     }
   }
@@ -113,7 +113,7 @@ services.forEach((service, i) => {
   if (!serviceNames.has(alternative?.service) || alternative.service === service.service_name) {
     err(`${label}: choose_instead.service must be another service in the catalog`);
   }
-  if (typeof alternative?.when !== "string" || !alternative.when.trim() || /[—–]/.test(alternative.when)) {
+  if (typeof alternative?.when !== "string" || !alternative.when.trim() || /[—–]| - /.test(alternative.when)) {
     err(`${label}: choose_instead.when must be non-empty text without em-dashes`);
   }
 

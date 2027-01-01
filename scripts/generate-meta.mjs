@@ -81,7 +81,7 @@ const rssItems = services.slice(0, 200).map((service) => (
 const rssXml = `<?xml version="1.0" encoding="UTF-8"?>\n` +
   `<rss version="2.0">\n` +
   `<channel>\n` +
-  `  <title>AWS in Plain English — Service Catalog</title>\n` +
+  `  <title>AWS in Plain English: Service Catalog</title>\n` +
   `  <link>${siteUrl}/</link>\n` +
   `  <description>Plain-English explanations of AWS services.</description>\n` +
   `  <lastBuildDate>${new Date(buildDate).toUTCString()}</lastBuildDate>\n` +
@@ -93,7 +93,7 @@ fs.writeFileSync(path.join(publicDir, "rss.xml"), rssXml);
 
 const feedJson = {
   version: "https://jsonfeed.org/version/1.1",
-  title: "AWS in Plain English — Service Catalog",
+  title: "AWS in Plain English: Service Catalog",
   home_page_url: `${siteUrl}/`,
   feed_url: `${siteUrl}/feed.json`,
   description: "Plain-English explanations of AWS services.",
