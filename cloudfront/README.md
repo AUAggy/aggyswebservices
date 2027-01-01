@@ -2,32 +2,25 @@
 
 ## redirect-trailing-slash.js
 
-Viewer-request CloudFront Function attached to both distributions (apex and
-`www`). 301-redirects extension-less URIs to their trailing-slash form and
+Viewer-request CloudFront Function attached to the apex distribution. 301-redirects extension-less URIs to their trailing-slash form and
 appends `index.html` to URIs that already end in `/`.
 
 ## custom-error-responses.json
 
-`CustomErrorResponses` block for both distributions. Maps S3 `403` and `404`
+`CustomErrorResponses` block for the apex distribution. Maps S3 `403` and `404`
 to the branded page at `/404.html` and returns HTTP `404`, so removed or
 mistyped URLs report a real not-found instead of serving the homepage with a
 `200` (the Google Search Console "soft 404" case).
 
-Both distributions are managed outside this repo; apply the block through
-whatever manages them rather than by hand, or the next managed run will
-revert it.
+## Live settings
 
-## Distribution settings to apply
+Applied with the AWS CLI on 1 January 2027. Not managed by Terraform.
 
-Also managed outside this repo. On the default cache behavior of both
-distributions:
+- **Errors:** the block above.
+- **Compression:** on, with the managed `CachingOptimized` cache policy (gzip
+  and Brotli). `deploy.sh` sets `Cache-Control`.
+- **Security headers:** the managed `SecurityHeadersPolicy`.
 
-- **Compression:** `Compress = true` with the managed `CachingOptimized` cache
-  policy, which enables gzip and Brotli. `deploy.sh` sets `Cache-Control`.
-- **Security headers:** attach the managed `SecurityHeadersPolicy` response
-  headers policy.
-
-In Terraform: `compress = true`, plus `cache_policy_id` and
-`response_headers_policy_id` from the matching `aws_cloudfront_cache_policy`
-and `aws_cloudfront_response_headers_policy` data sources
-(`Managed-CachingOptimized`, `Managed-SecurityHeadersPolicy`).
+The `www` distribution only redirects to the apex domain, so
+it needs none of these. To change a setting, run `get-distribution-config`,
+edit the JSON, and run `update-distribution` with the returned `ETag`.
