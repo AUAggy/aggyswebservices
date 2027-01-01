@@ -9,6 +9,7 @@ export interface AWSService {
   scenario_example: string;
   aws_user_guide_documentation: string;
   search_keywords?: string[];
+  choose_instead: { service: string; when: string };
 }
 
 export interface AWSData {

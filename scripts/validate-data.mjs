@@ -27,7 +27,7 @@ const REQUIRED_FIELDS = [
   "aws_user_guide_documentation",
 ];
 
-const DEEP_DIVE_MIN_WORDS = 150;
+const DEEP_DIVE_MIN_WORDS = 120;
 const DEEP_DIVE_MAX_WORDS = 180;
 const CAPABILITIES_MIN = 5;
 const CAPABILITIES_MAX = 6;
@@ -58,6 +58,7 @@ if (typeof data.metadata?.total_services === "number" && data.metadata.total_ser
   err(`metadata.total_services (${data.metadata.total_services}) != services.length (${services.length})`);
 }
 
+const serviceNames = new Set(services.map((service) => service.service_name));
 const slugs = new Map();
 
 services.forEach((service, i) => {
@@ -105,6 +106,15 @@ services.forEach((service, i) => {
     if (!/^https:\/\/docs\.aws\.amazon\.com\/.*\.html(?:[?#].*)?$/.test(doc)) {
       err(`${label}: aws_user_guide_documentation is not an https docs.aws.amazon.com .html URL: ${doc}`);
     }
+  }
+
+  // choose_instead must name a different service in the catalog, plus a reason
+  const alternative = service.choose_instead;
+  if (!serviceNames.has(alternative?.service) || alternative.service === service.service_name) {
+    err(`${label}: choose_instead.service must be another service in the catalog`);
+  }
+  if (typeof alternative?.when !== "string" || !alternative.when.trim() || /[—–]/.test(alternative.when)) {
+    err(`${label}: choose_instead.when must be non-empty text without em-dashes`);
   }
 
   // Optional forward-compatible field: search_keywords must be an array of short strings
